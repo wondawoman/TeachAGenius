@@ -4809,7 +4809,17 @@ function savePlcRecord() {
   }
 
 }
+if (
+  savePlcButton
+) {
 
+  savePlcButton
+    .addEventListener(
+      "click",
+      savePlcRecord
+    );
+
+}
 
 
 function bringForwardSelectedPlc() {
