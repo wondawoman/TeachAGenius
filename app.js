@@ -4463,9 +4463,138 @@ if (
 
 }
 
+function getPlcEvidenceData() {
+
+  const evidenceType =
+    getPlcFieldValue(
+      "plcEvidenceType"
+    );
 
 
+  const evidenceData = {
+
+    mastered:
+      null,
+
+    meets:
+      null,
+
+    approaching:
+      null,
+
+    below:
+      null,
+
+    projectCompleted:
+      null,
+
+    projectNeedsSupport:
+      null,
+
+    certificationTested:
+      null,
+
+    certificationPassed:
+      null,
+
+    certificationPending:
+      null
+
+  };
+
+
+  if (
+    evidenceType ===
+    "project"
+  ) {
+
+    evidenceData.projectCompleted =
+      getPlcNumberValue(
+        "plcProjectCompleted"
+      );
+
+
+    evidenceData.projectNeedsSupport =
+      getPlcNumberValue(
+        "plcProjectNeedsSupport"
+      );
+
+
+    return evidenceData;
+
+  }
+
+
+  if (
+    evidenceType ===
+    "ibc"
+  ) {
+
+    evidenceData.certificationTested =
+      getPlcNumberValue(
+        "plcCertificationTested"
+      );
+
+
+    evidenceData.certificationPassed =
+      getPlcNumberValue(
+        "plcCertificationPassed"
+      );
+
+
+    evidenceData.certificationPending =
+      getPlcNumberValue(
+        "plcCertificationPending"
+      );
+
+
+    return evidenceData;
+
+  }
+
+
+  if (
+    evidenceType ===
+    "none"
+  ) {
+
+    return evidenceData;
+
+  }
+
+
+  evidenceData.mastered =
+    getPlcNumberValue(
+      "plcMastered"
+    );
+
+
+  evidenceData.meets =
+    getPlcNumberValue(
+      "plcMeets"
+    );
+
+
+  evidenceData.approaching =
+    getPlcNumberValue(
+      "plcApproaching"
+    );
+
+
+  evidenceData.below =
+    getPlcNumberValue(
+      "plcBelow"
+    );
+
+
+  return evidenceData;
+
+}
 function buildPlcRecord() {
+
+  const evidenceData =
+    getPlcEvidenceData();
+
 
   return {
 
@@ -4516,7 +4645,7 @@ function buildPlcRecord() {
         "plcWhatWorked"
       ),
 
-   evidenceType:
+ evidenceType:
       getPlcFieldValue(
         "plcEvidenceType"
       ),
@@ -4527,24 +4656,31 @@ function buildPlcRecord() {
       ),
 
     mastered:
-      getPlcNumberValue(
-        "plcMastered"
-      ),
+      evidenceData.mastered,
 
     meets:
-      getPlcNumberValue(
-        "plcMeets"
-      ),
+      evidenceData.meets,
 
     approaching:
-      getPlcNumberValue(
-        "plcApproaching"
-      ),
+      evidenceData.approaching,
 
     below:
-      getPlcNumberValue(
-        "plcBelow"
-      ),
+      evidenceData.below,
+
+    projectCompleted:
+      evidenceData.projectCompleted,
+
+    projectNeedsSupport:
+      evidenceData.projectNeedsSupport,
+
+    certificationTested:
+      evidenceData.certificationTested,
+
+    certificationPassed:
+      evidenceData.certificationPassed,
+
+    certificationPending:
+      evidenceData.certificationPending,
 
     nextWeekPlan:
       getPlcFieldValue(
