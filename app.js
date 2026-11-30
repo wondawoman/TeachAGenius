@@ -4733,9 +4733,47 @@ function savePlcRecord() {
     getPlcHistory();
 
 
-  plcHistory.push(
-    plcRecord
-  );
+  const existingPlcIndex =
+    plcHistory.findIndex(
+      record =>
+        record.meetingDate ===
+        plcRecord.meetingDate
+    );
+
+
+  if (
+    existingPlcIndex !== -1
+  ) {
+
+    const replaceExisting =
+      confirm(
+        "A PLC is already saved for this date.\n\n" +
+        "Select OK to replace the previous PLC with this updated version.\n\n" +
+        "Select Cancel to keep the previous PLC."
+      );
+
+
+    if (
+      !replaceExisting
+    ) {
+
+      return;
+
+    }
+
+
+    plcHistory[
+      existingPlcIndex
+    ] =
+      plcRecord;
+
+  } else {
+
+    plcHistory.push(
+      plcRecord
+    );
+
+  }
 
 
   localStorage.setItem(
@@ -4769,19 +4807,6 @@ function savePlcRecord() {
       );
 
   }
-
-}
-
-
-if (
-  savePlcButton
-) {
-
-  savePlcButton
-    .addEventListener(
-      "click",
-      savePlcRecord
-    );
 
 }
 
